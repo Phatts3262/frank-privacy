@@ -23,7 +23,7 @@
   </header>
   <main class="legal-content">
     <h1>Frank Privacy Policy</h1>
-    <p class="updated">Last updated: April 6, 2026</p>
+    <p class="updated">Last updated: December 23, 2026</p>
 
     <h2>1. Introduction</h2>
     <p>Frank is a voice-first AI tech support assistant. This policy explains what data we collect when you use Frank, how we use it, and your rights over it. By using Frank you agree to this policy. If you do not agree, please uninstall the app and contact us to delete your account.</p>
@@ -34,9 +34,10 @@
     <ul>
       <li><strong>Account information</strong> — Email address and name provided through Apple Sign-In. Your email may be an Apple relay address.</li>
       <li><strong>Display name</strong> — The name you choose during onboarding.</li>
-      <li><strong>Emergency contact</strong> — Name and email address you optionally store for receiving call summaries.</li>
+      <li><strong>Secondary contact</strong> — Name and email address of someone you choose to add. They are emailed a copy of your call summaries until you turn this off in Edit Profile or remove them.</li>
       <li><strong>Device list</strong> — Devices you tell Frank about for better-tailored help (for example, "iPhone 15," "Samsung TV").</li>
-      <li><strong>Photos</strong> — Photos you choose to share during calls so Frank can see what you need help with. Photos are stored in secure cloud storage linked to your account.</li>
+      <li><strong>Photos</strong> — Photos and screenshots you choose to send, during a call or from another app, so Frank can see what you need help with. They are stored in secure cloud storage linked to your account.</li>
+      <li><strong>Screen sharing</strong> — If you choose to share your screen during a call, still pictures of your screen are sent to our AI provider while it changes, so Frank can see what you see. We do not save these pictures. Sharing ends when you tap Stop Sharing, end it from the iPhone&rsquo;s own controls, or hang up. Close anything private before you start.</li>
       <li><strong>Help preferences</strong> — Settings you configure to customize your experience, including step pace, language detail level, and experience level.</li>
       <li><strong>AI consent</strong> — Your acknowledgment that Frank uses AI to provide assistance.</li>
     </ul>
@@ -44,17 +45,18 @@
     <h3>2b. Information Created During Calls</h3>
     <ul>
       <li><strong>Voice transcripts</strong> — Your speech is transcribed in real time by AI service providers. We store the text transcript only; we do not store raw audio recordings.</li>
-      <li><strong>Call summaries and checklists</strong> — After each call, an AI-generated summary and step-by-step checklist are saved to your account.</li>
+      <li><strong>Call summaries and checklists</strong> — After each call, an AI-generated summary and step-by-step checklist are saved to your account. Frank uses recent summaries when you ask about an earlier call.</li>
       <li><strong>Vector embeddings</strong> — Numerical representations generated from your call transcripts so Frank can recall context from previous calls. These embeddings cannot be reversed into readable text.</li>
       <li><strong>Call metadata</strong> — Timestamps, duration, and issue category for each call.</li>
       <li><strong>Photo analysis</strong> — If you share a photo during a call, an AI-generated description of the photo is stored to help Frank understand what you need help with.</li>
+      <li><strong>Web lookups</strong> — When a question needs current information, Frank sends a short search about the product or topic to our AI provider. Searches that contain contact details are blocked.</li>
     </ul>
 
     <h3>2c. Information Collected Automatically</h3>
     <ul>
       <li><strong>Device identifier</strong> — We collect your device's vendor identifier (IDFV) for anti-fraud purposes only, specifically to prevent abuse of free account credits. This identifier is not used for advertising or cross-app tracking.</li>
       <li><strong>Apple ID hash</strong> — A one-way hash of your Apple ID is stored for anti-fraud purposes.</li>
-      <li><strong>Crash data</strong> — We use a crash reporting service to collect device model, operating system version, and crash stack traces. User identifiers (user ID and email address) are shared with the crash reporting provider for debugging and support correlation.</li>
+      <li><strong>Crash data</strong> — We use a crash reporting service to collect device model, operating system version, and crash stack traces. Your user ID is shared with the crash reporting provider so we can match a crash to a support request. App versions before 1.3.0 also share your email address.</li>
       <li><strong>Performance traces</strong> — A sample of app navigation transitions is collected for performance monitoring.</li>
       <li><strong>Push notification token</strong> — If you enable notifications, your device push token is stored for notification delivery.</li>
       <li><strong>Usage timestamps</strong> — When calls occur and how long they last.</li>
@@ -72,29 +74,31 @@
         <tr><th>Purpose</th><th>Data Used</th></tr>
       </thead>
       <tbody>
-        <tr><td>Provide tech support conversations</td><td>Voice transcripts, photos, device list, help preferences</td></tr>
+        <tr><td>Provide tech support conversations</td><td>Voice, transcripts, photos, shared screen pictures, device list, help preferences</td></tr>
         <tr><td>Generate call summaries and checklists</td><td>Voice transcripts, photo analysis</td></tr>
-        <tr><td>Remember context across calls</td><td>Vector embeddings of past transcripts</td></tr>
+        <tr><td>Remember context across calls</td><td>Past call summaries, vector embeddings of past transcripts</td></tr>
         <tr><td>Process purchases</td><td>Apple handles all payment processing; we store transaction IDs only</td></tr>
         <tr><td>Send billing alerts</td><td>Email, subscription status</td></tr>
-        <tr><td>Deliver call summaries to your emergency contact</td><td>Emergency contact email, call summaries</td></tr>
+        <tr><td>Email call summaries to you and your secondary contact</td><td>Email addresses, call summaries</td></tr>
         <tr><td>Prevent fraud and abuse</td><td>Device identifier (IDFV), Apple ID hash</td></tr>
-        <tr><td>Monitor and fix crashes</td><td>Crash data, user ID, email</td></tr>
+        <tr><td>Monitor and fix crashes</td><td>Crash data, user ID</td></tr>
         <tr><td>Improve app performance</td><td>Performance traces, usage timestamps</td></tr>
       </tbody>
     </table>
     <p><strong>We never sell your personal data.</strong> <strong>We never use your calls or photos to train AI models.</strong> Analyzed photos are kept strictly private and are never added to the public knowledge base.</p>
 
     <h2>4. Third-Party Services</h2>
-    <p>Frank relies on the following types of services to operate:</p>
+    <p>Frank relies on the following services to operate:</p>
     <table>
       <thead>
         <tr><th>Service Type</th><th>Role</th><th>Data Shared</th></tr>
       </thead>
       <tbody>
-        <tr><td>AI service providers</td><td>Real-time voice processing, transcription, text embedding, and photo analysis</td><td>Transcripts, call text, photos</td></tr>
+        <tr><td>OpenAI</td><td>Live voice conversation, transcription, call summaries, and web lookups</td><td>Your voice during a call, call text, photos, shared screen pictures</td></tr>
+        <tr><td>Google AI</td><td>Photo descriptions and search across your past calls</td><td>Call text, photos</td></tr>
         <tr><td>Cloud infrastructure provider</td><td>Database, authentication, file storage</td><td>All account and call data</td></tr>
-        <tr><td>Crash reporting service</td><td>Crash detection, performance monitoring</td><td>Device model, OS version, crash traces, user ID, email</td></tr>
+        <tr><td>Crash reporting service</td><td>Crash detection, performance monitoring</td><td>Device model, OS version, crash traces, user ID</td></tr>
+        <tr><td>Email delivery service</td><td>Call summary emails</td><td>Email addresses, call summaries</td></tr>
         <tr><td>Apple</td><td>Sign-in authentication, in-app purchase processing</td><td>Email, name (from Apple Sign-In); transaction data (from App Store)</td></tr>
       </tbody>
     </table>

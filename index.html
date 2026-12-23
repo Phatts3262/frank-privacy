@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frank - Your Personal Tech Helper</title>
-  <meta name="description" content="Frank is a friendly voice assistant that helps you with technology. Just call and talk -- he listens, remembers, and walks you through it.">
+  <link rel="canonical" href="https://frank-app.net/">
+  <link rel="icon" type="image/png" href="assets/app-store-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-store-icon.png">
+  <meta name="apple-itunes-app" content="app-id=6760689991">
+  <meta name="description" content="Frank is a friendly AI voice assistant that helps you with technology. Just call and talk. He listens, remembers, and walks you through it.">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Frank - Your Personal Tech Helper">
-  <meta property="og:description" content="Frank is a friendly voice assistant that helps you with technology. Just call and talk -- he listens, remembers, and walks you through it.">
-  <meta property="og:image" content="https://phatts3262.github.io/frank-privacy/assets/frank-avatar.png">
-  <meta property="og:url" content="https://phatts3262.github.io/frank-privacy/">
+  <meta property="og:description" content="Frank is a friendly AI voice assistant that helps you with technology. Just call and talk. He listens, remembers, and walks you through it.">
+  <meta property="og:image" content="https://frank-app.net/assets/frank-avatar.png">
+  <meta property="og:url" content="https://frank-app.net/">
   <meta property="og:type" content="website">
 
   <!-- Fonts -->
@@ -555,9 +559,85 @@
       justify-content: center;
     }
 
+    /* The artwork has a black background. Lighten drops it into the page. It sits on the
+       wrapper because the entrance animation gives the wrapper its own layer. */
+    .trust-image {
+      mix-blend-mode: lighten;
+    }
+
     .trust-image img {
       width: 300px;
-      border-radius: 20px;
+    }
+
+    /* Help */
+    .help {
+      padding: var(--space-2xl) 0;
+    }
+
+    .help-list {
+      max-width: var(--max-width-narrow);
+      margin: var(--space-lg) auto 0;
+      border-top: 1px solid var(--border-hover);
+    }
+
+    .help-list details {
+      border-bottom: 1px solid var(--border-hover);
+    }
+
+    .help-list summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 64px;
+      padding: var(--space-sm) 0;
+      font-size: var(--text-lg);
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .help-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .help-list summary::after {
+      content: "+";
+      flex: none;
+      font-size: var(--text-xl);
+      font-weight: 300;
+      color: var(--primary);
+    }
+
+    .help-list details[open] summary::after {
+      content: "\2212";
+    }
+
+    .help-list summary:focus-visible,
+    .help a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .help-list p {
+      padding-bottom: var(--space-md);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .help a {
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .help-contact {
+      max-width: var(--max-width-narrow);
+      margin: var(--space-lg) auto 0;
+      text-align: center;
+      font-size: var(--text-lg);
+      color: var(--text-secondary);
     }
 
     .trust-text h2 {
@@ -834,6 +914,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works" class="nav-link-desktop">How it works</a>
         <a href="#features" class="nav-link-desktop">Features</a>
+        <a href="#help" class="nav-link-desktop">Help</a>
         <a href="#get-frank" class="nav-cta">Get the app</a>
       </nav>
     </div>
@@ -972,7 +1053,7 @@
           </div>
           <div>
             <h3>Device Memory</h3>
-            <p>Frank remembers your devices and past issues. No need to explain your setup every time -- he already knows your printer and your Wi-Fi.</p>
+            <p>Frank remembers your devices and past issues. No need to explain your setup every time. He already knows your printer and your Wi-Fi.</p>
           </div>
         </div>
 
@@ -1012,10 +1093,10 @@
           >
         </div>
         <div class="trust-text" data-animate data-animate-delay="1">
-          <h2>Try Frank for Free (20 minutes)</h2>
-          <p class="trust-highlight">Every new user starts with **20 free minutes** — no card required.</p>
+          <h2>Try Frank for free</h2>
+          <p class="trust-highlight">Your first 20 minutes are free. No card required.</p>
           <p>Your conversations stay private. See our <a href="privacy.html">privacy policy</a> for how Frank protects your data.</p>
-          <p>When you need help with technology, Frank is always patient, always available, and always ready to help.</p>
+          <p>When your minutes run out, add a pack or choose Frank Pro for 150 minutes every month. The App Store shows the price where you live.</p>
           <div class="trust-badge">
             <a href="https://apps.apple.com/us/app/fixit-frank/id6760689991" target="_blank" rel="noopener" aria-label="Download Frank on the App Store">
               <img
@@ -1030,12 +1111,47 @@
     </div>
   </section>
 
+  <!-- ── Help ────────────────────────────────────── -->
+  <section class="help" id="help">
+    <div class="container">
+      <h2 class="section-label" data-animate>Help</h2>
+      <div class="help-list">
+        <details>
+          <summary>Is Frank a real person?</summary>
+          <p>No. Frank is an AI you talk to on a live voice call. He can make mistakes, so check anything important before you act on it.</p>
+        </details>
+        <details>
+          <summary>What can he help with?</summary>
+          <p>Phones, tablets, computers, TVs, printers, Wi-Fi, email and everyday apps. You can send him a photo or a screenshot during a call so he sees what you see. He won&rsquo;t guide risky repairs, and he never needs your passwords or codes.</p>
+        </details>
+        <details>
+          <summary>How long can a call last?</summary>
+          <p>Up to 20 minutes. If you have minutes left, call back and pick up where you stopped.</p>
+        </details>
+        <details>
+          <summary>How do I cancel Frank Pro or get a refund?</summary>
+          <p>Apple handles both. On your iPhone, open Settings, tap your name, then Subscriptions, and choose Frank to cancel. For a refund, go to <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
+        </details>
+        <details>
+          <summary>I bought minutes and can&rsquo;t see them</summary>
+          <p>In Frank, open Settings and tap Restore Purchases. If they still don&rsquo;t show, email us and we&rsquo;ll sort it out.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account and data?</summary>
+          <p>In Frank, open Settings and scroll to Delete Account. It removes your calls, photos and devices for good. If you have Frank Pro, cancel it with Apple as well.</p>
+        </details>
+      </div>
+      <p class="help-contact">Something else? Email <a href="mailto:support@frank-app.net">support@frank-app.net</a></p>
+    </div>
+  </section>
+
   <!-- ── Footer ──────────────────────────────────── -->
   <footer>
     <div class="container footer-inner">
       <span class="footer-brand">Frank</span>
       <div class="footer-right">
         <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
         <a href="mailto:support@frank-app.net">support@frank-app.net</a>
         <span class="footer-copy">&copy; 2026 Frank. All rights reserved.</span>
       </div>
