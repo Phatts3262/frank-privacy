@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,29 +10,31 @@
   <meta name="description" content="Helpful steps from a conversation with Frank, your friendly tech helper.">
   <meta property="og:title" content="A shared fix from Frank">
   <meta property="og:description" content="Open this card to see the helpful steps saved from a conversation with Frank.">
-  <meta property="og:image" content="https://frank-app.net/assets/frank-helping.png">
+  <meta property="og:image" content="https://frank-app.net/assets/daylight/share.jpg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Frank">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6760689991">
+  <link rel="icon" type="image/png" href="../assets/daylight/icon-64.png">
+  <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="./card.css">
+  <script src="../theme.js"></script>
   <script src="./card.js" defer></script>
 </head>
 <body>
-  <main class="container">
-    <a class="brand" href="/" aria-label="Frank home">
-      <img src="../assets/frank-helping.png" width="64" height="64" alt="">
-      <span>Frank<span class="brand-caption">Your friendly tech helper</span></span>
-    </a>
+  <main>
     <header>
-      <p class="eyebrow">SHARED FIX</p>
+      <div class="top"><a class="brand" href="/" aria-label="Frank home"><img src="../assets/daylight/icon-180.png" width="38" height="38" alt="">Frank</a><button class="lightswitch" type="button" aria-label="Switch between day and night"><svg class="sunny" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></svg></button></div>
+      <div class="helper"><div class="sun"></div><img src="../assets/daylight/frank-notebook.webp" width="640" height="685" alt=""></div>
+      <p class="kind">A fix shared with you</p>
       <h1 id="title">A little help from Frank.</h1>
       <p id="category" class="category" hidden></p>
     </header>
+    <div class="sheet"><div class="column">
     <section id="status-panel" class="panel" aria-live="polite" aria-atomic="true">
       <h2 id="status-title">Opening your fix card…</h2>
       <p id="status-detail">The saved steps will appear here in a moment.</p>
-      <button id="retry" type="button" hidden>Try again</button>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
     </section>
     <section id="card" class="panel" aria-labelledby="steps-title" hidden>
       <h2 id="steps-title">The steps to follow</h2>
@@ -47,9 +49,10 @@
     <footer>
       <h2>Tech questions? Just ask Frank.</h2>
       <p>Talk it through, one step at a time.</p>
-      <a class="app-link" href="https://apps.apple.com/app/fixit-frank/id6760689991">Get Frank on the App Store <span aria-hidden="true">↗</span></a>
+      <a class="button app-link" href="https://apps.apple.com/app/fixit-frank/id6760689991">Get Frank on the App Store</a>
       <p class="footer-note">Shared from a conversation with Frank. <a href="../privacy.html">Privacy</a></p>
     </footer>
+    </div></div>
   </main>
 </body>
 </html>

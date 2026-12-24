@@ -1,12 +1,35 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Get Frank</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-  var path = window.location.pathname;
-  var code = (path.match(/\/r\/([A-Z0-9]{6})$/i) || [])[1];
-  var url = code
-    ? 'https://apps.apple.com/app/fixit-frank/id6760689991?ct=ref_' + code.toUpperCase()
-    : 'https://apps.apple.com/app/fixit-frank/id6760689991';
-  window.location.replace(url);
-</script>
-</head><body><p>Redirecting... <a id="fallback" href="https://apps.apple.com/app/fixit-frank/id6760689991">tap here if not redirected</a>.</p></body></html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frank</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // An invite link opens the App Store with its code, so the person who shared it is credited.
+    var code = (window.location.pathname.match(/\/r\/([A-Z0-9]{6})$/i) || [])[1];
+    if (code) window.location.replace('https://apps.apple.com/app/fixit-frank/id6760689991?ct=ref_' + code.toUpperCase());
+  </script>
+  <link rel="icon" type="image/png" href="/assets/daylight/icon-64.png">
+  <link rel="stylesheet" href="/tokens.css">
+  <script src="/theme.js"></script>
+  <style>
+    body { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
+    main { position: relative; z-index: 2; padding: clamp(56px, 12vh, 130px) 24px 0; text-align: center; }
+    h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5rem); line-height: .98; letter-spacing: -.05em; }
+    main p { max-width: 30em; margin: 18px auto 26px; font-size: 1.2rem; }
+    .floor { overflow-x: clip; }
+    .lost { position: relative; width: min(380px, 78vw); margin: 0 auto; }
+    .lost .sun { width: 190%; left: -45%; top: -40%; z-index: 0; }
+    .lost img { position: relative; width: 100%; }
+  </style>
+</head>
+<body class="sky">
+  <main>
+    <h1>Hmm. Nothing here.</h1>
+    <p>This page moved, or the link has a typo. Frank can&rsquo;t fix this one, but he knows the way home.</p>
+    <a class="button" href="/">Take me home</a>
+  </main>
+  <div class="floor"><div class="lost"><div class="sun"></div><img src="/assets/daylight/frank-think.webp" width="640" height="688" alt=""></div></div>
+</body>
+</html>

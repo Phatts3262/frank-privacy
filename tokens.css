@@ -1,0 +1,240 @@
+/* Daylight, the same design as the app: one light, warm paper by day, deep green-blue by night.
+   Green acts, amber is live, red ends, teal reads on. Every page loads this file first. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("assets/fonts/mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 103%;
+  ascent-override: 95%;
+  descent-override: 22%;
+}
+
+:root {
+  color-scheme: light;
+
+  --page: #F7F0E2;
+  --page-top: #FFFAF0;
+  --surface: #FFFDF7;
+  --raised: #EFE6D4;
+  --ink: #16302A;
+  --muted: #566A61;
+  --act: #1D6A4A;
+  --link: #235E73;
+  --line: rgb(22 48 42 / .12);
+  --quiet: rgb(22 48 42 / .075);
+  --glass: rgb(255 249 236 / .82);
+  --bar: rgb(255 249 236 / .93);
+  --under: rgb(60 36 6 / .62);
+  --dim: rgb(12 26 28 / .5);
+  --lamp: #FFC764;
+  --ring: rgb(255 252 238 / .8);
+  --ring-glow: rgb(255 248 225 / .5);
+
+  /* Filled controls, lit from above. */
+  --fill-shine: #7FD0A8;
+  --fill-top: #2F8660;
+  --fill-body: #1D6A4A;
+  --fill-low: #124A34;
+  --on-fill: #FFFDF4;
+  --lit: linear-gradient(180deg, var(--fill-top) 0%, var(--fill-body) 36%, var(--fill-body) 62%, var(--fill-low) 100%);
+
+  --depth-card: inset 0 1px 0 rgb(255 255 255 / .95), 0 1px 1px rgb(92 64 20 / .05), 0 14px 28px -14px rgb(92 64 20 / .3);
+  --depth-sheet: inset 0 2px 0 #FFFDF7, 0 -14px 34px -14px rgb(120 70 10 / .42);
+  --depth-control: inset 0 1.5px 0 rgb(255 255 255 / .42), inset 0 -2px 3px rgb(0 0 0 / .22), 0 1px 1px rgb(0 0 0 / .16), 0 10px 18px -8px rgb(18 74 52 / .55);
+  --depth-float: inset 0 1px 0 rgb(255 255 255 / .9), 0 12px 26px -10px rgb(60 40 10 / .34);
+  --depth-quiet: inset 0 0 0 1px rgb(22 48 42 / .09), inset 0 1px 0 rgb(255 255 255 / .6);
+  --sun: radial-gradient(circle closest-side, rgb(255 240 200 / .95) 0%, rgb(255 214 140 / .75) 42%, rgb(255 196 110 / .3) 74%, rgb(255 190 100 / 0) 100%);
+
+  --r-sheet: 36px;
+  --r-card: 26px;
+  --r-tile: 14px;
+  --settle: cubic-bezier(.22, 1, .36, 1);
+  --font: "Mona Sans", "Mona Fallback", system-ui, sans-serif;
+}
+[data-theme="dark"], .always-night {
+  color-scheme: dark;
+
+  --page: #0C1A1C;
+  --page-top: #182B2D;
+  --surface: #172A2C;
+  --raised: #223A3B;
+  --ink: #F3EEE0;
+  --muted: #A9BAB1;
+  --act: #8FDCB6;
+  --link: #A3D3DF;
+  --line: rgb(243 238 224 / .12);
+  --quiet: rgb(243 238 224 / .1);
+  --glass: rgb(24 42 44 / .82); --bar: rgb(20 36 38 / .93);
+  --under: #000;
+  --dim: rgb(0 0 0 / .62);
+  --lamp: #FFB95A;
+  --ring: rgb(255 214 150 / .34);
+  --ring-glow: rgb(255 190 100 / .2);
+
+  /* Filled controls, lit from above. */
+  --fill-shine: #8FDDB8;
+  --fill-top: #43A177;
+  --fill-body: #26795A;
+  --fill-low: #17593E;
+  --lit: linear-gradient(180deg, var(--fill-top) 0%, var(--fill-body) 36%, var(--fill-body) 62%, var(--fill-low) 100%);
+
+  --depth-card: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 1px transparent, 0 14px 28px -14px rgb(0 0 0 / .7);
+  --depth-sheet: inset 0 2px 0 rgb(255 214 150 / .36), 0 -14px 34px -14px rgb(0 0 0 / .6);
+  --depth-control: inset 0 1.5px 0 rgb(255 255 255 / .34), inset 0 -2px 3px rgb(0 0 0 / .22), 0 1px 1px rgb(0 0 0 / .16), 0 10px 18px -8px rgb(0 0 0 / .7);
+  --depth-float: inset 0 1px 0 rgb(255 255 255 / .18), 0 12px 26px -10px rgb(0 0 0 / .7);
+  --depth-quiet: inset 0 0 0 1px rgb(243 238 224 / .1), inset 0 1px 0 rgb(255 255 255 / .06);
+  --sun: radial-gradient(circle closest-side, rgb(255 206 128 / .8) 0%, rgb(250 166 78 / .5) 42%, rgb(230 130 50 / .18) 74%, rgb(230 130 50 / 0) 100%);
+}
+/* Without scripts nothing sets data-theme, so the visitor's own setting decides. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+
+    --page: #0C1A1C;
+    --page-top: #182B2D;
+    --surface: #172A2C;
+    --raised: #223A3B;
+    --ink: #F3EEE0;
+    --muted: #A9BAB1;
+    --act: #8FDCB6;
+    --link: #A3D3DF;
+    --line: rgb(243 238 224 / .12);
+    --quiet: rgb(243 238 224 / .1);
+    --glass: rgb(24 42 44 / .82); --bar: rgb(20 36 38 / .93);
+    --under: #000;
+    --dim: rgb(0 0 0 / .62);
+    --lamp: #FFB95A;
+    --ring: rgb(255 214 150 / .34);
+    --ring-glow: rgb(255 190 100 / .2);
+
+    /* Filled controls, lit from above. */
+    --fill-shine: #8FDDB8;
+    --fill-top: #43A177;
+    --fill-body: #26795A;
+    --fill-low: #17593E;
+    --lit: linear-gradient(180deg, var(--fill-top) 0%, var(--fill-body) 36%, var(--fill-body) 62%, var(--fill-low) 100%);
+
+    --depth-card: inset 0 1px 0 rgb(255 255 255 / .09), 0 1px 1px transparent, 0 14px 28px -14px rgb(0 0 0 / .7);
+    --depth-sheet: inset 0 2px 0 rgb(255 214 150 / .36), 0 -14px 34px -14px rgb(0 0 0 / .6);
+    --depth-control: inset 0 1.5px 0 rgb(255 255 255 / .34), inset 0 -2px 3px rgb(0 0 0 / .22), 0 1px 1px rgb(0 0 0 / .16), 0 10px 18px -8px rgb(0 0 0 / .7);
+    --depth-float: inset 0 1px 0 rgb(255 255 255 / .18), 0 12px 26px -10px rgb(0 0 0 / .7);
+    --depth-quiet: inset 0 0 0 1px rgb(243 238 224 / .1), inset 0 1px 0 rgb(255 255 255 / .06);
+    --sun: radial-gradient(circle closest-side, rgb(255 206 128 / .8) 0%, rgb(250 166 78 / .5) 42%, rgb(230 130 50 / .18) 74%, rgb(230 130 50 / 0) 100%);
+  }
+}
+
+/* The sky follows the visitor's own clock, as it does in the app. Top to horizon, then the sun or the lamp. */
+:root, [data-sky="day"] {
+  --s0: #A9CFD8; --s1: #CFE3DE; --s2: #F3EAD2; --s3: #FBD9A0; --s4: #F6BD73;
+}
+[data-sky="morning"] {
+  --s0: #BFDCE0; --s1: #DDEAE2; --s2: #F7EED9; --s3: #FCE2B8; --s4: #F9D39A;
+}
+[data-sky="evening"] {
+  --s0: #B4C9CC; --s1: #E3DDCC; --s2: #F6DDB8; --s3: #F7C48C; --s4: #EDA468;
+}
+[data-sky="night"] {
+  --s0: #A7C0C4; --s1: #D3DAD0; --s2: #EFE2C8; --s3: #F4CF9C; --s4: #E9B174;
+}
+[data-theme="dark"], [data-theme="dark"][data-sky="day"], [data-theme="dark"] [data-sky="day"], .always-night[data-sky="day"] {
+  --s0: #0A1B1F; --s1: #133238; --s2: #2E4E50; --s3: #856C4C; --s4: #CB8F51;
+}
+[data-theme="dark"][data-sky="morning"], [data-theme="dark"] [data-sky="morning"], .always-night[data-sky="morning"] {
+  --s0: #0B2025; --s1: #17383E; --s2: #345556; --s3: #8A7350; --s4: #CF9558;
+}
+[data-theme="dark"][data-sky="evening"], [data-theme="dark"] [data-sky="evening"], .always-night[data-sky="evening"] {
+  --s0: #071316; --s1: #0F2A30; --s2: #27474A; --s3: #80674A; --s4: #C98A4C;
+}
+[data-theme="dark"][data-sky="night"], [data-theme="dark"] [data-sky="night"], .always-night[data-sky="night"] {
+  --s0: #050F12; --s1: #0B2126; --s2: #1C383B; --s3: #5F5340; --s4: #A87443;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]), html:not([data-theme])[data-sky="day"], html:not([data-theme]) [data-sky="day"] {
+    --s0: #0A1B1F; --s1: #133238; --s2: #2E4E50; --s3: #856C4C; --s4: #CB8F51;
+  }
+  html:not([data-theme])[data-sky="morning"], html:not([data-theme]) [data-sky="morning"] {
+    --s0: #0B2025; --s1: #17383E; --s2: #345556; --s3: #8A7350; --s4: #CF9558;
+  }
+  html:not([data-theme])[data-sky="evening"], html:not([data-theme]) [data-sky="evening"] {
+    --s0: #071316; --s1: #0F2A30; --s2: #27474A; --s3: #80674A; --s4: #C98A4C;
+  }
+  html:not([data-theme])[data-sky="night"], html:not([data-theme]) [data-sky="night"] {
+    --s0: #050F12; --s1: #0B2126; --s2: #1C383B; --s3: #5F5340; --s4: #A87443;
+  }
+}
+.sky { background-image: linear-gradient(180deg, var(--s0) 0%, var(--s1) 30%, var(--s2) 57%, var(--s3) 80%, var(--s4) 100%); }
+.sun {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--sun);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 500 1.0625rem/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--ink); }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 4px; border-radius: 12px; }
+::selection { background: var(--lamp); color: #16302A; }
+[hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The top of every page. */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--ink); font-size: 1.3rem; font-weight: 700; letter-spacing: -.03em; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: var(--depth-float); }
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--fill-body) var(--lit);
+  box-shadow: var(--depth-control);
+  color: var(--on-fill);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; transition: opacity .15s; }
+.button:hover { color: var(--on-fill); }
+.button:active::after { background: #000; opacity: .2; transition-duration: .05s; }
+@media (hover: hover) and (pointer: fine) { .button:hover::after { opacity: .1; } .button:active::after { opacity: .2; } }
+.lightswitch { position: relative; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--glass); box-shadow: var(--depth-float); }
+.lightswitch svg { width: 22px; height: 22px; }
+.lightswitch .moon { display: none; }
+[data-theme="dark"] .lightswitch .sunny { display: none; }
+[data-theme="dark"] .lightswitch .moon { display: block; }
+html:not(.js) .lightswitch { display: none; }
+
+/* Pressing the sun or moon lets the new light spread from it. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: spread .7s cubic-bezier(.4, 0, .2, 1); }
+@keyframes spread { from { clip-path: circle(0 at var(--lx, 90%) var(--ly, 40px)); } to { clip-path: circle(150vmax at var(--lx, 90%) var(--ly, 40px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
