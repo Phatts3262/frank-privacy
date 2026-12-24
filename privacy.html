@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="day">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frank — Privacy Policy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/daylight/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/daylight/icon-180.png">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="legal.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
-    </filter>
-  </svg>
-  <header class="legal-header">
-    <a href="index.html" class="logo">
-      <img src="assets/frank-avatar.png" alt="" width="32" height="32">
-      <span>Frank</span>
-    </a>
-  </header>
   <main class="legal-content">
-    <h1>Frank Privacy Policy</h1>
-    <p class="updated">Last updated: December 23, 2026</p>
+    <header class="legal-sky sky">
+      <div class="column">
+        <div class="top"><a class="brand" href="index.html" aria-label="Frank, home"><img src="assets/daylight/icon-180.png" width="38" height="38" alt="">Frank</a><button class="lightswitch" type="button" aria-label="Switch between day and night"><svg class="sunny" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></svg></button></div>
+        <h1>Frank Privacy Policy</h1>
+        <p class="updated">Last updated: December 23, 2026</p>
+      </div>
+      <div class="legal-frank"><div class="sun"></div><img src="assets/daylight/frank-reassure.webp" width="560" height="602" alt=""></div>
+    </header>
+    <div class="legal-sheet"><div class="column">
 
     <h2>1. Introduction</h2>
     <p>Frank is a voice-first AI tech support assistant. This policy explains what data we collect when you use Frank, how we use it, and your rights over it. By using Frank you agree to this policy. If you do not agree, please uninstall the app and contact us to delete your account.</p>
@@ -163,13 +161,8 @@
     <p>If you have questions or concerns about this Privacy Policy or your data:</p>
     <p><strong>Privacy inquiries:</strong> <a href="mailto:privacy@frank-app.net">privacy@frank-app.net</a><br>
     <strong>General support:</strong> <a href="mailto:support@frank-app.net">support@frank-app.net</a></p>
+  </div></div>
   </main>
-  <footer class="legal-footer">
-    <a href="privacy.html">Privacy Policy</a>
-    <span aria-hidden="true">·</span>
-    <a href="terms.html">Terms of Service</a>
-    <span aria-hidden="true">·</span>
-    <a href="index.html">Back to Frank</a>
-  </footer>
+  <footer class="legal-footer"><nav class="column" aria-label="More"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="index.html">Back to Frank</a></nav></footer>
 </body>
 </html>

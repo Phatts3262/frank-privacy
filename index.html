@@ -1,1244 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sky="day">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frank - Your Personal Tech Helper</title>
   <link rel="canonical" href="https://frank-app.net/">
-  <link rel="icon" type="image/png" href="assets/app-store-icon.png">
-  <link rel="apple-touch-icon" href="assets/app-store-icon.png">
+  <link rel="icon" type="image/png" href="assets/daylight/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/daylight/icon-180.png">
   <meta name="apple-itunes-app" content="app-id=6760689991">
-  <meta name="description" content="Frank is a friendly AI voice assistant that helps you with technology. Just call and talk. He listens, remembers, and walks you through it.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Frank - Your Personal Tech Helper">
-  <meta property="og:description" content="Frank is a friendly AI voice assistant that helps you with technology. Just call and talk. He listens, remembers, and walks you through it.">
-  <meta property="og:image" content="https://frank-app.net/assets/frank-avatar.png">
+  <meta name="theme-color" content="#A9CFD8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1B1F" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Frank is a friendly AI helper you can call about any tech problem. Talk to him, show him your screen, and he walks you through the fix one step at a time.">
+  <meta property="og:title" content="Tech trouble? Call Frank.">
+  <meta property="og:description" content="Frank is a friendly AI helper you can call about any tech problem. Talk to him, show him your screen, and he walks you through the fix one step at a time.">
+  <meta property="og:image" content="https://frank-app.net/assets/daylight/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://frank-app.net/">
   <meta property="og:type" content="website">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    /* ── Design Tokens ─────────────────────────────── */
-    :root {
-      --bg: #0E0E0E;
-      --bg-warm: #121110;
-      --surface: #1A1918;
-      --surface-elevated: #242220;
-      --primary: #9AC494;
-      --primary-dim: rgba(154, 196, 148, 0.12);
-      --primary-glow: rgba(154, 196, 148, 0.06);
-      --secondary: #8DB4D4;
-      --text: #E8E4DF;
-      --text-secondary: #B5AFA7;
-      --muted: #7A756E;
-      --border: rgba(155, 149, 139, 0.08);
-      --border-hover: rgba(154, 196, 148, 0.2);
-
-      --font-heading: 'Instrument Serif', Georgia, serif;
-      --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --text-xs: 0.8rem;
-      --text-sm: 0.9rem;
-      --text-base: 1rem;
-      --text-lg: 1.15rem;
-      --text-xl: 1.35rem;
-      --text-2xl: 1.75rem;
-      --text-3xl: 2.25rem;
-      --text-4xl: 3.25rem;
-      --text-5xl: 4.5rem;
-
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 2.5rem;
-      --space-xl: 4rem;
-      --space-2xl: 6rem;
-      --space-3xl: 8rem;
-
-      --max-width: 1120px;
-      --max-width-narrow: 680px;
-
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --duration: 0.6s;
-    }
-
-    /* ── Reset & Base ──────────────────────────────── */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 72px;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    /* Grain overlay */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.022;
-      filter: url(#grain);
-      width: 100%;
-      height: 100%;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* ── Layout ─────────────────────────────────────── */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 var(--space-md);
-    }
-
-    /* ── Scroll Animations ─────────────────────────── */
-    [data-animate] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity var(--duration) var(--ease-out),
-                  transform var(--duration) var(--ease-out);
-    }
-
-    [data-animate].is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    [data-animate-delay="1"] { transition-delay: 0.1s; }
-    [data-animate-delay="2"] { transition-delay: 0.2s; }
-    [data-animate-delay="3"] { transition-delay: 0.3s; }
-    [data-animate-delay="4"] { transition-delay: 0.4s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      [data-animate] {
-        transform: none;
-        transition: opacity 0.3s ease;
-      }
-      .hero-image-float {
-        animation: none !important;
-      }
-    }
-
-    /* ── Navigation ────────────────────────────────── */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 0 var(--space-md);
-      transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    .site-header.scrolled {
-      background: rgba(14, 14, 14, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom-color: var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .logo-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-    }
-
-    .logo-text {
-      font-family: var(--font-heading);
-      font-size: var(--text-xl);
-      color: var(--text);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: var(--space-lg);
-    }
-
-    .nav-links a {
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      transition: color 0.3s var(--ease-out);
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .nav-cta {
-      font-size: var(--text-sm) !important;
-      font-weight: 500 !important;
-      color: var(--primary) !important;
-      background: var(--primary-dim);
-      padding: 0.45rem 1.1rem;
-      border-radius: 100px;
-      transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out) !important;
-    }
-
-    .nav-cta:hover {
-      background: rgba(154, 196, 148, 0.2) !important;
-    }
-
-    /* ── Hero ───────────────────────────────────────── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: calc(64px + var(--space-xl)) 0 var(--space-2xl);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 0.65fr;
-      align-items: center;
-      gap: var(--space-xl);
-    }
-
-    .hero-text {
-      max-width: 560px;
-    }
-
-    .hero-text h1 {
-      font-family: var(--font-heading);
-      font-size: var(--text-5xl);
-      font-weight: 400;
-      line-height: 1.05;
-      color: var(--text);
-      margin-bottom: var(--space-sm);
-      letter-spacing: -0.02em;
-    }
-
-    .hero-tagline {
-      font-family: var(--font-heading);
-      font-style: italic;
-      font-size: var(--text-3xl);
-      color: var(--primary);
-      line-height: 1.25;
-      margin-bottom: var(--space-md);
-    }
-
-    .hero-description {
-      font-size: var(--text-lg);
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: var(--space-lg);
-    }
-
-    .hero-badge {
-      display: inline-block;
-    }
-
-    .hero-badge a {
-      display: inline-block;
-      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-
-    .hero-badge a:hover {
-      opacity: 0.85;
-      transform: scale(1.03);
-    }
-
-    .hero-badge img {
-      height: 48px;
-    }
-
-    .hero-badge-note {
-      display: block;
-      font-size: var(--text-xs);
-      color: var(--muted);
-      margin-top: var(--space-xs);
-    }
-
-    .hero-image {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-image::before {
-      content: '';
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-image img {
-      position: relative;
-      width: 280px;
-      border-radius: 20px;
-    }
-
-    @keyframes gentle-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .hero-image-float {
-      animation: gentle-float 6s ease-in-out infinite;
-    }
-
-    /* ── Social Proof Strip ────────────────────────── */
-    .social-proof {
-      background: var(--surface);
-      padding: var(--space-xl) 0;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .social-proof-inner {
-      max-width: var(--max-width-narrow);
-      margin: 0 auto;
-      padding: 0 var(--space-md);
-    }
-
-    .social-proof-dash {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--primary);
-      margin: 0 auto var(--space-md);
-      border-radius: 1px;
-    }
-
-    .social-proof blockquote {
-      font-family: var(--font-heading);
-      font-style: italic;
-      font-size: var(--text-2xl);
-      color: var(--primary);
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    .social-proof-dash-bottom {
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--primary);
-      margin: var(--space-md) auto 0;
-      border-radius: 1px;
-    }
-
-    /* ── Section Heading ───────────────────────────── */
-    .section-label {
-      position: relative;
-      font-family: var(--font-heading);
-      font-size: var(--text-3xl);
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: var(--space-xl);
-      letter-spacing: -0.01em;
-    }
-
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 2px;
-      background: var(--primary);
-      margin-bottom: var(--space-sm);
-      border-radius: 1px;
-    }
-
-    /* ── How It Works ──────────────────────────────── */
-    .how-it-works {
-      padding: var(--space-3xl) 0;
-    }
-
-    .steps-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-lg);
-      position: relative;
-    }
-
-    /* Connecting line behind the step numbers */
-    .steps-row::before {
-      content: '';
-      position: absolute;
-      top: 28px;
-      left: 15%;
-      right: 15%;
-      height: 1px;
-      background: linear-gradient(
-        to right,
-        transparent,
-        rgba(154, 196, 148, 0.15) 20%,
-        rgba(154, 196, 148, 0.25) 50%,
-        rgba(154, 196, 148, 0.15) 80%,
-        transparent
-      );
-    }
-
-    .step {
-      text-align: center;
-      position: relative;
-    }
-
-    .step-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: var(--space-md);
-    }
-
-    .step-number {
-      font-family: var(--font-heading);
-      font-size: var(--text-2xl);
-      color: var(--primary);
-      background: var(--bg);
-      width: 56px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      border: 1px solid rgba(154, 196, 148, 0.2);
-      margin-bottom: var(--space-sm);
-      position: relative;
-      z-index: 1;
-    }
-
-    .step-image {
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      margin-bottom: var(--space-sm);
-      border-radius: 12px;
-    }
-
-    .step h3 {
-      font-family: var(--font-body);
-      font-size: var(--text-lg);
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: var(--space-xs);
-    }
-
-    .step p {
-      font-size: var(--text-base);
-      color: var(--text-secondary);
-      line-height: 1.6;
-      max-width: 280px;
-      margin: 0 auto;
-    }
-
-    /* ── Features ──────────────────────────────────── */
-    .features {
-      padding: var(--space-2xl) 0 var(--space-3xl);
-    }
-
-    .feature-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .feature-item {
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: var(--space-md);
-      padding: var(--space-lg);
-      border-left: 2px solid rgba(154, 196, 148, 0.12);
-      transition: border-color 0.4s var(--ease-out), background 0.4s var(--ease-out);
-      border-radius: 0 12px 12px 0;
-      max-width: 640px;
-    }
-
-    .feature-item:nth-child(even) {
-      margin-left: auto;
-    }
-
-    .feature-item:hover {
-      border-left-color: var(--primary);
-      background: rgba(26, 25, 24, 0.5);
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .feature-icon svg {
-      width: 32px;
-      height: 32px;
-      stroke: var(--primary);
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .feature-item h3 {
-      font-family: var(--font-body);
-      font-size: var(--text-lg);
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
-
-    .feature-item p {
-      font-size: var(--text-base);
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    /* ── Trust / CTA ───────────────────────────────── */
-    .trust {
-      background: var(--surface);
-      padding: var(--space-3xl) 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: 0.55fr 1fr;
-      align-items: center;
-      gap: var(--space-xl);
-    }
-
-    .trust-image {
-      display: flex;
-      justify-content: center;
-    }
-
-    /* The artwork has a black background. Lighten drops it into the page. It sits on the
-       wrapper because the entrance animation gives the wrapper its own layer. */
-    .trust-image {
-      mix-blend-mode: lighten;
-    }
-
-    .trust-image img {
-      width: 300px;
-    }
-
-    /* Help */
-    .help {
-      padding: var(--space-2xl) 0;
-    }
-
-    .help-list {
-      max-width: var(--max-width-narrow);
-      margin: var(--space-lg) auto 0;
-      border-top: 1px solid var(--border-hover);
-    }
-
-    .help-list details {
-      border-bottom: 1px solid var(--border-hover);
-    }
-
-    .help-list summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      min-height: 64px;
-      padding: var(--space-sm) 0;
-      font-size: var(--text-lg);
-      font-weight: 500;
-      color: var(--text);
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .help-list summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .help-list summary::after {
-      content: "+";
-      flex: none;
-      font-size: var(--text-xl);
-      font-weight: 300;
-      color: var(--primary);
-    }
-
-    .help-list details[open] summary::after {
-      content: "\2212";
-    }
-
-    .help-list summary:focus-visible,
-    .help a:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    .help-list p {
-      padding-bottom: var(--space-md);
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    .help a {
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .help-contact {
-      max-width: var(--max-width-narrow);
-      margin: var(--space-lg) auto 0;
-      text-align: center;
-      font-size: var(--text-lg);
-      color: var(--text-secondary);
-    }
-
-    .trust-text h2 {
-      font-family: var(--font-heading);
-      font-size: var(--text-4xl);
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: var(--space-md);
-      letter-spacing: -0.01em;
-    }
-
-    .trust-highlight {
-      font-size: var(--text-xl);
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: var(--space-sm);
-      line-height: 1.5;
-    }
-
-    .trust-text p {
-      font-size: var(--text-lg);
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 0.75rem;
-    }
-
-    .trust-text p a {
-      color: var(--secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color 0.3s var(--ease-out);
-    }
-
-    .trust-text p a:hover {
-      color: var(--text);
-    }
-
-    .trust-badge {
-      display: inline-block;
-      margin-top: var(--space-md);
-    }
-
-    .trust-badge a {
-      display: inline-block;
-      transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-    }
-
-    .trust-badge a:hover {
-      opacity: 0.85;
-      transform: scale(1.03);
-    }
-
-    .trust-badge img {
-      height: 52px;
-    }
-
-    .trust-badge-note {
-      display: block;
-      font-size: var(--text-xs);
-      color: var(--muted);
-      margin-top: var(--space-xs);
-    }
-
-    /* ── Footer ────────────────────────────────────── */
-    footer {
-      padding: var(--space-xl) 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .footer-brand {
-      font-family: var(--font-heading);
-      font-size: var(--text-xl);
-      color: var(--text-secondary);
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: var(--space-lg);
-    }
-
-    .footer-right a {
-      font-size: var(--text-sm);
-      color: var(--muted);
-      transition: color 0.3s var(--ease-out);
-    }
-
-    .footer-right a:hover {
-      color: var(--primary);
-    }
-
-    .footer-copy {
-      font-size: var(--text-xs);
-      color: var(--muted);
-      opacity: 0.6;
-    }
-
-    /* ── Focus styles ──────────────────────────────── */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    /* ── Responsive ────────────────────────────────── */
-    @media (max-width: 900px) {
-      :root {
-        --text-5xl: 3.5rem;
-        --text-4xl: 2.5rem;
-        --text-3xl: 2rem;
-        --text-2xl: 1.5rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      :root {
-        --text-5xl: 3rem;
-        --text-4xl: 2.25rem;
-        --text-3xl: 1.75rem;
-      }
-
-      .hero {
-        min-height: auto;
-        padding: calc(64px + var(--space-lg)) 0 var(--space-xl);
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: var(--space-lg);
-      }
-
-      .hero-image {
-        order: -1;
-      }
-
-      .hero-image img {
-        width: 200px;
-      }
-
-      .hero-image::before {
-        width: 240px;
-        height: 240px;
-      }
-
-      .hero-text {
-        max-width: 100%;
-      }
-
-      .hero-description {
-        max-width: 100%;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-badge {
-        display: block;
-        text-align: center;
-      }
-
-      .hero-badge-note {
-        text-align: center;
-      }
-
-      /* Nav */
-      .nav-link-desktop {
-        display: none;
-      }
-
-      /* Steps */
-      .steps-row {
-        grid-template-columns: 1fr;
-        gap: var(--space-xl);
-      }
-
-      .steps-row::before {
-        display: none;
-      }
-
-      .section-label {
-        text-align: center;
-      }
-
-      .section-label::before {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      /* Features */
-      .feature-item,
-      .feature-item:nth-child(even) {
-        margin-left: 0;
-        max-width: 100%;
-      }
-
-      /* Trust */
-      .trust-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .trust-image {
-        order: -1;
-      }
-
-      .trust-image img {
-        width: 220px;
-      }
-
-      /* Footer */
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: var(--space-sm);
-      }
-
-      .footer-right {
-        flex-direction: column;
-        gap: var(--space-xs);
-      }
-    }
-
-    @media (max-width: 480px) {
-      :root {
-        --text-5xl: 2.5rem;
-        --text-4xl: 2rem;
-        --text-3xl: 1.5rem;
-      }
-
-      .container {
-        padding: 0 var(--space-sm);
-      }
-
-      .hero-image img {
-        width: 160px;
-      }
-
-      .feature-item {
-        grid-template-columns: 44px 1fr;
-        padding: var(--space-md);
-      }
-
-      .social-proof blockquote {
-        font-size: var(--text-xl);
-      }
-    }
-  </style>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="theme.js"></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-  <!-- Grain filter (inline SVG) -->
-  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
-    </filter>
-  </svg>
-
-  <!-- ── Navigation ──────────────────────────────── -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="/" class="logo" aria-label="Frank - Home">
-        <img src="assets/frank-avatar.png" alt="" width="32" height="32" class="logo-avatar">
-        <span class="logo-text">Frank</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#how-it-works" class="nav-link-desktop">How it works</a>
-        <a href="#features" class="nav-link-desktop">Features</a>
-        <a href="#help" class="nav-link-desktop">Help</a>
-        <a href="#get-frank" class="nav-cta">Get the app</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M20 15.4c-1.2 0-2.4-.2-3.5-.6-.4-.1-.8 0-1 .3l-1.6 1.9a15.2 15.2 0 0 1-6.9-6.8l2-1.7c.2-.3.3-.7.2-1C8.8 6.4 8.600 5.200 8.600 4a1 1 0 0 0-1-1H4.200C3.600 3 3 3.200 3 4c0 9.300 7.700 17 17 17 .7 0 1-.6 1-1.200v-3.400a1 1 0 0 0-1-1Z"/></symbol><symbol id="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M8 7l4-3.800L16 7M8 11H6v9.500h12V11h-2"/></symbol><symbol id="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4Z"/></symbol><symbol id="bin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 9.500a14 14 0 0 1 19 0M6 13.200a9 9 0 0 1 12 0M9.200 16.700a4.300 4.300 0 0 1 5.600 0"/><circle cx="12" cy="19.500" r="1" fill="currentColor"/></symbol><symbol id="nowifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 9.500A14 14 0 0 1 8 6.300M12.500 5.600a14 14 0 0 1 9 3.900M6 13.200a9 9 0 0 1 4-2.200M15 11.500a9 9 0 0 1 3 1.700M9.200 16.700a4.300 4.300 0 0 1 5.600 0M4 3l16 18"/></symbol><symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.500 12.500 5 5 10-11"/></symbol><symbol id="screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></symbol><symbol id="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-4.500 4v-4H4Z"/></symbol><symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/></symbol><symbol id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol><symbol id="repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.500A8 8 0 1 1 4 13M5 4v5.500h5.500"/></symbol><symbol id="slower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5.500 8 9s-8 4-8 9M16 3c0 5-8 5.500-8 9s8 4 8 9"/></symbol><symbol id="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.800 20 6v5.500c0 5-3.500 8.300-8 9.700-4.500-1.400-8-4.700-8-9.700V6ZM12 8v4.500"/><circle cx="12" cy="16" r="1" fill="currentColor"/></symbol><symbol id="letter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6ZM9.500 11h6M9.500 15h6"/></symbol><symbol id="devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.500" width="14" height="10" rx="1.500"/><path d="M7 18.500h5"/><rect x="15" y="10" width="6.500" height="10.500" rx="1.500" fill="var(--surface)"/></symbol><symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.500 2"/></symbol><symbol id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.300"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/></symbol><symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></symbol></defs></svg>
+  <div id="top"></div>
+  <header class="site-header">
+    <div class="top">
+      <a class="brand" href="/" aria-label="Frank, home"><img src="assets/daylight/icon-180.png" width="38" height="38" alt="">Frank</a>
+      <nav class="links" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">What&rsquo;s new</a>
+        <a href="#help">Help</a>
+        <button class="lightswitch" type="button" aria-label="Switch between day and night"><svg class="sunny" aria-hidden="true"><use href="#sun"/></svg><svg class="moon" aria-hidden="true"><use href="#moon"/></svg></button>
+        <a class="button" href="#get-frank">Get the app</a>
       </nav>
     </div>
   </header>
 
-  <!-- ── Hero ────────────────────────────────────── -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text" data-animate>
-          <h1>Frank</h1>
-          <p class="hero-tagline">Your Personal Tech Helper</p>
-          <p class="hero-description">
-            Talk to Frank about any tech problem. He listens patiently, remembers your devices, and walks you through it step by step.
-          </p>
-          <div class="hero-badge">
-            <a href="https://apps.apple.com/us/app/fixit-frank/id6760689991" target="_blank" rel="noopener" aria-label="Download Frank on the App Store">
-              <img
-                src="assets/badge-download-on-the-app-store.svg"
-                alt="Download on the App Store"
-              >
-            </a>
-            <span class="hero-badge-note">Available on iPhone &amp; iPad</span>
-          </div>
-        </div>
-        <div class="hero-image" data-animate data-animate-delay="2">
-          <img
-            src="assets/frank-reassuring.png"
-            alt="Frank welcoming you with open arms"
-            class="hero-image-float"
-            width="280"
-          >
+  <main>
+    <section class="hero sky" id="hero">
+      <div class="wrap">
+        <div class="hero-words">
+          <h1>Tech trouble?<br>Call Frank.</h1>
+          <p>He&rsquo;s an AI helper you talk to like a friend. Tell him what&rsquo;s wrong, show him if you like, and he walks you through the fix.</p>
+          <div class="get"><a class="badge" href="https://apps.apple.com/us/app/fixit-frank/id6760689991" target="_blank" rel="noopener" aria-label="Download Frank on the App Store"><img src="assets/badge-download-on-the-app-store.svg" width="186" height="62" alt=""></a><small>Your first 20 minutes are free. For iPhone and iPad.</small></div>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero-frank">
+        <div class="sun"></div>
+        <p class="says" id="greeting" role="status">What&rsquo;s acting up?</p>
+        <button class="frank-tap" type="button" aria-label="Say hello to Frank"><img fetchpriority="high" src="assets/daylight/frank-home.webp" width="1080" height="1009" alt=""><img src="assets/daylight/frank-home-blink.webp" width="276" height="150" alt="" class="blink"></button>
+      </div>
+    </section>
 
-  <!-- ── Social Proof ────────────────────────────── -->
-  <section class="social-proof" data-animate>
-    <div class="social-proof-inner">
-      <span class="social-proof-dash" aria-hidden="true"></span>
-      <blockquote>Like calling a friend who really knows technology</blockquote>
-      <span class="social-proof-dash-bottom" aria-hidden="true"></span>
-    </div>
-  </section>
+    <div class="sheet">
+      <section class="call wrap" id="how-it-works">
+        <h2>Like calling a friend who really knows technology</h2>
+        <ol class="moments">
+          <li class="moment" data-moment="0"><div class="phone"><div class="glass"><img src="assets/daylight/screen-home.webp" width="720" height="1564" alt="Frank&rsquo;s home screen with one big green Call Frank button" loading="lazy" decoding="async"></div></div><h3>Press the green button</h3><p class="lede">That&rsquo;s the whole setup. Frank picks up, day or night, and asks what&rsquo;s wrong.</p></li>
+          <li class="moment" data-moment="1"><div class="phone"><div class="glass"><img src="assets/daylight/screen-call.webp" width="720" height="1564" alt="A call with Frank, with his four steps on the screen" loading="lazy" decoding="async"></div></div><h3>Tell him in your own words</h3><p class="lede">No menus and no typing. He puts each step on your screen and waits while you do it.</p></li>
+          <li class="moment" data-moment="2"><div class="phone"><div class="glass"><img src="assets/daylight/screen-summary.webp" width="720" height="1564" alt="A call summary with the steps to remember" loading="lazy" decoding="async"></div></div><h3>Keep the fix</h3><p class="lede">Hang up and the steps are saved in your call summary. Frank remembers too, so next time you don&rsquo;t start over.</p></li>
+        </ol>
+        <div class="stage-phone" aria-hidden="true"><div class="phone" data-shown="0"><div class="glass"><img src="assets/daylight/screen-home.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"><img src="assets/daylight/screen-call.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"><img src="assets/daylight/screen-summary.webp" width="720" height="1564" alt="" loading="lazy" decoding="async"></div></div></div>
+      </section>
 
-  <!-- ── How It Works ────────────────────────────── -->
-  <section class="how-it-works" id="how-it-works">
-    <div class="container">
-      <h2 class="section-label" data-animate>How It Works</h2>
-      <div class="steps-row">
-        <div class="step" data-animate data-animate-delay="1">
-          <div class="step-header">
-            <div class="step-number">1</div>
-            <img
-              src="assets/frank-listening.png"
-              alt=""
-              class="step-image"
-              loading="lazy"
-            >
-          </div>
-          <h3>Call Frank</h3>
-          <p>Open the app and tap one button. Frank picks up right away.</p>
+      <section class="more wrap" id="features">
+        <div class="more-head">
+          <h2>More than just a new look</h2>
+          <p class="lede">Frank&rsquo;s been learning. These aren&rsquo;t pictures, so go ahead and tap.</p>
         </div>
-        <div class="step" data-animate data-animate-delay="2">
-          <div class="step-header">
-            <div class="step-number">2</div>
-            <img
-              src="assets/frank-thinking.png"
-              alt=""
-              class="step-image"
-              loading="lazy"
-            >
-          </div>
-          <h3>Talk Naturally</h3>
-          <p>Describe your problem in your own words. No menus, no typing needed.</p>
+        <h3 class="group">New features</h3>
+        <div class="scenes">
+        <article class="scene sky wide" data-sky="day">
+          <div class="scene-words"><h4>Share it from any app</h4><p>A strange text, an error, a confusing letter? Tap Share, then tap Frank, and he&rsquo;ll take a look.</p></div>
+          <div class="stage"><div class="board" data-steps="3" data-says="[&quot;Not sure?\nTap Share.&quot;, &quot;Now tap me.&quot;, &quot;That looks like\na scam. Don’t\ntap the link.&quot;]">
+            <div class="sun" style=""></div>
+            <div class="mini" style="--l:2;--t:26;--w:210;--h:438"><div class="screen">
+              <div class="island"></div>
+              <div data-at="0 1"><p style="text-align:center;margin-top:calc(var(--u)*32)">Screenshot</p><div class="shot"><small>Unknown number</small><p>Your package is on hold. Pay $1.99 now to get it today: <b>parcel-fee.example</b></p></div>
+                <div class="bar"><button class="round here" data-go="1" aria-label="Share" data-at="0"><svg aria-hidden="true"><use href="#share"/></svg></button><span class="round" data-at="1" hidden><svg aria-hidden="true"><use href="#share"/></svg></span><svg aria-hidden="true"><use href="#flag"/></svg><svg aria-hidden="true"><use href="#bin"/></svg></div></div>
+              <div class="dim" data-at="1" hidden><div class="share">Share with<div class="apps"><button class="face here" data-go="2"><img src="assets/daylight/icon-180.png" width="46" height="46" alt="">Frank</button><span><i><svg aria-hidden="true"><use href="#chat"/></svg></i>Messages</span><span><i><svg aria-hidden="true"><use href="#mail"/></svg></i>Mail</span></div></div></div>
+              <div class="ask" data-at="2" hidden><strong>Ask Frank about this</strong><div class="shot"><small>Unknown number</small><p>Your package is on hold. Pay $1.99 now to get it today: <b>parcel-fee.example</b></p></div>How can Frank help?<div class="chips"><span class="on">Is this a scam?</span><span>Explain this</span></div><div class="pill"><svg aria-hidden="true"><use href="#phone"/></svg>Call Frank</div></div>
+            </div></div>
+            <img class="poser" style="--l:150;--w:226" src="assets/daylight/frank-inspect.webp" width="680" height="709" alt="" loading="lazy">
+            <p class="says" role="status" style="--l:216;--t:118;--tail:36%">Not sure?
+Tap Share.</p>
+            <button class="again" data-go="0" data-at="2" hidden>Play it again</button>
+          </div></div>
+        </article>
+        <article class="scene sky" data-sky="evening">
+          <div class="scene-words"><h4>Show him your screen</h4><p>Tap Share Screen on a call. He sees what you see and tells you where to tap.</p></div>
+          <div class="stage"><div class="board" data-steps="2" data-says="[&quot;Tap Home Wi-Fi,\nright here.&quot;, &quot;That’s it. You’re\nback online!&quot;]">
+            <div class="mini" style="--l:168;--t:42;--w:184;--h:424"><div class="screen wifi">
+              <div class="island"></div><div class="live"><svg aria-hidden="true"><use href="#screen"/></svg>Sharing with Frank</div><strong>Wi-Fi</strong>
+              <div class="status"><i><span data-at="0"><svg aria-hidden="true"><use href="#nowifi"/></svg></span><span data-at="1" hidden><svg aria-hidden="true"><use href="#wifi"/></svg></span></i><span data-at="0">Not connected</span><span data-at="1" hidden>Connected</span></div>
+              <div class="nets"><span>Coffee Shop<svg aria-hidden="true"><use href="#wifi"/></svg></span><span>Upstairs<svg aria-hidden="true"><use href="#wifi"/></svg></span><button class="here" data-go="1" data-at="0">Home Wi-Fi<svg aria-hidden="true"><use href="#wifi"/></svg></button><button data-go="0" data-at="1" hidden>Home Wi-Fi<svg aria-hidden="true"><use href="#check"/></svg></button></div>
+            </div></div>
+            <img class="poser" style="--l:-18;--w:226" src="assets/daylight/frank-point.webp" width="680" height="971" alt="" loading="lazy">
+            <p class="says" role="status" style="--l:4;--t:52;--tail:38%">Tap Home Wi-Fi,
+right here.</p>
+          </div></div>
+        </article>
+        <article class="scene sky" data-sky="night">
+          <div class="scene-words"><h4>He stays on the line</h4><p>Lock your phone or open another app. He keeps talking, and his steps wait on your Lock Screen.</p></div>
+          <div class="stage"><div class="board" data-steps="4" data-says="[&quot;I’m still here.\nNo rush.&quot;, &quot;I’m still here.\nNo rush.&quot;, &quot;Take your time.&quot;, &quot;Nearly there!&quot;]">
+            <div class="mini" style="--l:8;--t:18;--w:214;--h:446"><div class="screen locked">
+              <div class="island"><svg aria-hidden="true"><use href="#phone"/></svg><span><b data-at="0">1/4</b><b data-at="1" hidden>2/4</b><b data-at="2" hidden>3/4</b><b data-at="3" hidden>4/4</b></span></div>
+              <time datetime="09:41">Thursday, December 24<span class="clock" style="display:block">9:41</span></time>
+              <div class="lockcard"><span data-at="0"><small>Step 1 of 4</small><p>Open Settings.</p></span><span data-at="1" hidden><small>Step 2 of 4</small><p>Tap Wi-Fi.</p></span><span data-at="2" hidden><small>Step 3 of 4</small><p>Choose Home Wi-Fi.</p></span><span data-at="3" hidden><small>Step 4 of 4</small><p>Type the password from the router.</p></span><div><button data-go="back">Back</button><button data-go="next">Next step</button></div></div>
+            </div></div>
+            <img class="poser" style="--l:156;--w:232" src="assets/daylight/frank-handset.webp" width="680" height="697" alt="" loading="lazy">
+            <p class="says" role="status" style="--l:220;--t:128;--tail:38%">I’m still here.
+No rush.</p>
+          </div></div>
+        </article>
+        <article class="scene sky wide" data-sky="morning">
+          <div class="scene-words"><h4>Call him from anywhere</h4><p>Put him on your Home Screen or Lock Screen, or just ask Siri. You don&rsquo;t have to open the app first.</p></div>
+          <div class="stage"><div class="board" data-steps="2" data-says="[&quot;&quot;, &quot;On my way!&quot;]">
+            <div class="mini" style="--l:146;--t:26;--w:210;--h:438"><div class="screen homescreen">
+              <div class="island"><span data-at="1" hidden style="display:flex;gap:.6em;align-items:center"><svg aria-hidden="true"><use href="#phone"/></svg>Calling Frank</span></div>
+              <div class="tiles"><button class="here" data-go="1" data-at="0"><svg aria-hidden="true"><use href="#phone"/></svg>Call Frank</button><button data-go="0" data-at="1" hidden><svg aria-hidden="true"><use href="#phone"/></svg>Call Frank</button><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div></div>
+            <img class="poser" style="--l:-14;--w:226" src="assets/daylight/frank-wave.webp" width="680" height="696" alt="" loading="lazy">
+            <div class="siri" style="--l:2;--t:84"><i><svg aria-hidden="true"><use href="#mic"/></svg></i><span>&ldquo;Ask Frank<br>for help&rdquo;</span></div>
+            <p class="says" role="status" style="--l:22;--t:184;--tail:44%" hidden></p>
+          </div></div>
+        </article>
         </div>
-        <div class="step" data-animate data-animate-delay="3">
-          <div class="step-header">
-            <div class="step-number">3</div>
-            <img
-              src="assets/frank-helping.png"
-              alt=""
-              class="step-image"
-              loading="lazy"
-            >
+        <h3 class="group">New tools</h3>
+        <p class="lede">Press one and see what he&rsquo;d say.</p>
+        <div class="tools sky" data-sky="day">
+          <div class="answer">
+            <div class="rings"></div>
+            <p class="says" id="answer" role="status">No problem. Just one thing for now: open Settings. Tell me when you’re there.</p>
+            <div class="speaker"><img src="assets/daylight/frank-talk.webp" width="900" height="944" alt="Frank talking" loading="lazy" decoding="async"><img src="assets/daylight/frank-talk-mid.webp" width="302" height="170" alt="" class="mouth mid" loading="lazy" decoding="async"><img src="assets/daylight/frank-talk-shut.webp" width="302" height="176" alt="" class="mouth shut" loading="lazy" decoding="async"></div>
           </div>
-          <h3>Get Help</h3>
-          <p>Frank walks you through it with clear, patient, step-by-step guidance.</p>
+          <div class="toolbox">
+          <button class="tool" type="button" aria-pressed="true" data-answer="No problem. Just one thing for now: open Settings. Tell me when you’re there."><i><svg aria-hidden="true"><use href="#slower"/></svg></i><b>Slower</b><span>One short step at a time. He waits for you.</span></button>
+          <button class="tool" type="button" aria-pressed="false" data-answer="Of course. Tap Wi-Fi, then tap the name of your home network."><i><svg aria-hidden="true"><use href="#repeat"/></svg></i><b>Repeat</b><span>Missed it? He says it again, in simpler words.</span></button>
+          <button class="tool" type="button" aria-pressed="false" data-answer="I’d leave this one alone. A real delivery company won’t rush you to pay."><i><svg aria-hidden="true"><use href="#shield"/></svg></i><b>Scam check</b><span>Show him a text or email before you tap.</span></button>
+          <button class="tool" type="button" aria-pressed="false" data-answer="Good news: this one says you’re all paid up. There’s nothing to do."><i><svg aria-hidden="true"><use href="#letter"/></svg></i><b>Letters and bills</b><span>Share a photo and get it in plain words.</span></button>
+          <button class="tool" type="button" aria-pressed="false" data-answer="The HP in the study? I remember it. Let’s see what it’s up to this time."><i><svg aria-hidden="true"><use href="#devices"/></svg></i><b>Your devices</b><span>He keeps the details, so you don’t have to.</span></button>
+          <button class="tool" type="button" aria-pressed="false" data-answer="Welcome back! Last time we got as far as step three. Shall we carry on?"><i><svg aria-hidden="true"><use href="#clock"/></svg></i><b>Pick up where you left off</b><span>Call back and he knows what you tried.</span></button>
+          </div>
         </div>
+      </section>
+
+      <section class="day" aria-labelledby="day-title">
+        <div class="day-head wrap"><h2 id="day-title">Whatever the day throws at you</h2><p class="lede">Phones, tablets, computers, TVs, printers, Wi-Fi, email and everyday apps.</p></div>
+        <div class="day-room-tall"><div class="day-view" tabindex="0" role="region" aria-label="One day with Frank, morning to night"><div class="day-track">
+          <picture><source type="image/avif" srcset="assets/daylight/day-room.avif"><img src="assets/daylight/day-room.webp" width="3800" height="1128" alt="" class="day-room" loading="lazy" decoding="async"></picture>
+          <figure class="who" style="--x:4.5%;--cx:50%"><img src="assets/daylight/day-router.webp" width="750" height="980" alt="A man scratching his head over a Wi-Fi router" loading="lazy" decoding="async"><figcaption><time datetime="7:40">7:40, in the morning</time><q>The Wi-Fi&rsquo;s out. Again.</q><p>Take a picture of the router on the call. Frank tells you what to check first.</p></figcaption></figure>
+          <figure class="who" style="--x:25.5%;--cx:40%"><img src="assets/daylight/day-sisters.webp" width="1282" height="980" alt="Two sisters setting up a tablet" loading="lazy" decoding="async"><figcaption><time datetime="3:15">3:15, after school</time><q>How do we set this up?</q><p>He goes one step at a time and waits until you&rsquo;ve done it.</p></figcaption></figure>
+          <figure class="who" style="--x:54%;--cx:62%"><img src="assets/daylight/day-printer.webp" width="859" height="980" alt="A woman cheering as her printer works" loading="lazy" decoding="async"><figcaption><time datetime="6:30">6:30, in the evening</time><q>It&rsquo;s printing!</q><p>The steps are saved in your summary, ready for the next time it sulks.</p></figcaption></figure>
+          <figure class="who" style="--x:75.5%;--cx:44%"><img src="assets/daylight/day-evening.webp" width="1197" height="980" alt="Two people looking at a message on a phone" loading="lazy" decoding="async"><figcaption><time datetime="9:41">9:41, at night</time><q>Is this text real?</q><p>Share it with Frank before you tap. He looks for the signs of a scam.</p></figcaption></figure>
+        </div></div></div>
+      </section>
+
+      <section class="night sky always-night" id="get-frank" data-sky="night">
+        <div class="wrap">
+          <div class="night-words">
+            <h2>Try Frank for free</h2>
+            <p class="lede">Your first 20 minutes are free. No card required.</p>
+            <p>When your minutes run out, add a pack or choose Frank Pro for 150 minutes every month. The App Store shows the price where you live.</p>
+            <p>Your conversations stay private. See the <a href="privacy.html">privacy policy</a> for how Frank protects your data.</p>
+            <div class="get"><a class="badge" href="https://apps.apple.com/us/app/fixit-frank/id6760689991" target="_blank" rel="noopener" aria-label="Download Frank on the App Store"><img src="assets/badge-download-on-the-app-store.svg" width="186" height="62" alt=""></a><small>For iPhone and iPad.</small></div>
+          </div>
+          <div class="night-frank"><div class="sun"></div><img src="assets/daylight/frank-cheer.webp" width="560" height="586" alt="Frank giving a thumbs up" loading="lazy" decoding="async"></div>
+        </div>
+      </section>
+
+      <div class="sheet">
+        <section class="help wrap" id="help">
+          <div><h2>Help</h2><p class="lede">Something else? Email <a href="mailto:support@frank-app.net">support@frank-app.net</a></p></div>
+          <div>
+            <details><summary>Is Frank a real person?</summary><p>No. Frank is an AI you talk to on a live voice call. He can make mistakes, so check anything important before you act on it.</p></details>
+            <details><summary>What can he help with?</summary><p>Phones, tablets, computers, TVs, printers, Wi-Fi, email and everyday apps. You can send him a photo or a screenshot during a call so he sees what you see. He won&rsquo;t guide risky repairs, and he never needs your passwords or codes.</p></details>
+            <details><summary>Can I lock my phone during a call?</summary><p>Yes. Lock it or switch to another app and Frank keeps talking. His steps wait on your Lock Screen, with buttons to go back or on to the next one. Wait until he has picked up before you lock it.</p></details>
+            <details><summary>What does Frank see when I share my screen?</summary><p>While you share, he gets still pictures of your screen as it changes, so he can tell you where to tap. The pictures aren&rsquo;t saved. Tap Stop whenever you like, and hide anything private first.</p></details>
+            <details><summary>How long can a call last?</summary><p>Up to 20 minutes. If you have minutes left, call back and pick up where you stopped.</p></details>
+            <details><summary>How do I cancel Frank Pro or get a refund?</summary><p>Apple handles both. On your iPhone, open Settings, tap your name, then Subscriptions, and choose Frank to cancel. For a refund, go to <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p></details>
+            <details><summary>I bought minutes and can&rsquo;t see them</summary><p>In Frank, open Settings and tap Restore Purchases. If they still don&rsquo;t show, email us and we&rsquo;ll sort it out.</p></details>
+            <details><summary>How do I delete my account and data?</summary><p>In Frank, open Settings and scroll to Delete Account. It removes your calls, photos and devices for good. If you have Frank Pro, cancel it with Apple as well.</p></details>
+          </div>
+        </section>
+        <footer><div class="wrap"><nav aria-label="More"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@frank-app.net">support@frank-app.net</a></nav><small>&copy; 2026 Frank. All rights reserved.</small></div></footer>
       </div>
     </div>
-  </section>
-
-  <!-- ── Features ────────────────────────────────── -->
-  <section class="features" id="features">
-    <div class="container">
-      <h2 class="section-label" data-animate>What Makes Frank Different</h2>
-      <div class="feature-list">
-
-        <div class="feature-item" data-animate data-animate-delay="1">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Voice Calls</h3>
-            <p>Just talk, no typing needed. Frank listens patiently and never rushes you. It feels like calling a friend who really knows technology.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="2">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-              <path d="M9 14l2 2 4-4"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Call Summaries</h3>
-            <p>After every call, you get a written checklist of the steps Frank walked you through. Refer back to it anytime you need a refresher.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="3">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <path d="M8 21h8"/>
-              <path d="M12 17v4"/>
-              <circle cx="12" cy="10" r="2"/>
-              <path d="M8.5 10a3.5 3.5 0 0 1 7 0"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Device Memory</h3>
-            <p>Frank remembers your devices and past issues. No need to explain your setup every time. He already knows your printer and your Wi-Fi.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="4">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="4" y1="21" x2="4" y2="14"/>
-              <line x1="4" y1="10" x2="4" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12" y2="3"/>
-              <line x1="20" y1="21" x2="20" y2="16"/>
-              <line x1="20" y1="12" x2="20" y2="3"/>
-              <line x1="1" y1="14" x2="7" y2="14"/>
-              <line x1="9" y1="8" x2="15" y2="8"/>
-              <line x1="17" y1="16" x2="23" y2="16"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Personalization</h3>
-            <p>Frank adapts to how you prefer to learn. Whether you want detailed explanations or quick steps, he adjusts to your comfort level.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="1">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="7" y="2" width="10" height="20" rx="2"/>
-              <path d="M11 18h2"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Show Him Your Screen</h3>
-            <p>Tap Share Screen during a call and Frank sees what you see, then tells you where to tap. Stop whenever you like.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="1">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6h11"/>
-              <path d="M9 12h11"/>
-              <path d="M9 18h11"/>
-              <path d="M4 6h.01"/>
-              <path d="M4 12h.01"/>
-              <path d="M4 18h.01"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Steps That Follow You</h3>
-            <p>Switch to Settings or lock your phone and Frank stays on the line, with his steps on your Lock Screen.</p>
-          </div>
-        </div>
-
-        <div class="feature-item" data-animate data-animate-delay="1">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2v20"/>
-              <path d="M2 12h20"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Call From Anywhere</h3>
-            <p>Ask Siri, tap a widget, or share a photo to Frank from any app. He can fix it, explain it, or check it for a scam.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Trust / CTA ─────────────────────────────── -->
-  <section class="trust" id="get-frank">
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-image" data-animate>
-          <img
-            src="assets/frank-celebrating.png"
-            alt="Frank celebrating after helping you solve a problem"
-            loading="lazy"
-          >
-        </div>
-        <div class="trust-text" data-animate data-animate-delay="1">
-          <h2>Try Frank for free</h2>
-          <p class="trust-highlight">Your first 20 minutes are free. No card required.</p>
-          <p>Your conversations stay private. See our <a href="privacy.html">privacy policy</a> for how Frank protects your data.</p>
-          <p>When your minutes run out, add a pack or choose Frank Pro for 150 minutes every month. The App Store shows the price where you live.</p>
-          <div class="trust-badge">
-            <a href="https://apps.apple.com/us/app/fixit-frank/id6760689991" target="_blank" rel="noopener" aria-label="Download Frank on the App Store">
-              <img
-                src="assets/badge-download-on-the-app-store.svg"
-                alt="Download on the App Store"
-              >
-            </a>
-            <span class="trust-badge-note">Available on iPhone &amp; iPad</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Help ────────────────────────────────────── -->
-  <section class="help" id="help">
-    <div class="container">
-      <h2 class="section-label" data-animate>Help</h2>
-      <div class="help-list">
-        <details>
-          <summary>Is Frank a real person?</summary>
-          <p>No. Frank is an AI you talk to on a live voice call. He can make mistakes, so check anything important before you act on it.</p>
-        </details>
-        <details>
-          <summary>What can he help with?</summary>
-          <p>Phones, tablets, computers, TVs, printers, Wi-Fi, email and everyday apps. You can send him a photo or a screenshot during a call so he sees what you see. He won&rsquo;t guide risky repairs, and he never needs your passwords or codes.</p>
-        </details>
-        <details>
-          <summary>How long can a call last?</summary>
-          <p>Up to 20 minutes. If you have minutes left, call back and pick up where you stopped.</p>
-        </details>
-        <details>
-          <summary>How do I cancel Frank Pro or get a refund?</summary>
-          <p>Apple handles both. On your iPhone, open Settings, tap your name, then Subscriptions, and choose Frank to cancel. For a refund, go to <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</p>
-        </details>
-        <details>
-          <summary>I bought minutes and can&rsquo;t see them</summary>
-          <p>In Frank, open Settings and tap Restore Purchases. If they still don&rsquo;t show, email us and we&rsquo;ll sort it out.</p>
-        </details>
-        <details>
-          <summary>How do I delete my account and data?</summary>
-          <p>In Frank, open Settings and scroll to Delete Account. It removes your calls, photos and devices for good. If you have Frank Pro, cancel it with Apple as well.</p>
-        </details>
-      </div>
-      <p class="help-contact">Something else? Email <a href="mailto:support@frank-app.net">support@frank-app.net</a></p>
-    </div>
-  </section>
-
-  <!-- ── Footer ──────────────────────────────────── -->
-  <footer>
-    <div class="container footer-inner">
-      <span class="footer-brand">Frank</span>
-      <div class="footer-right">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="mailto:support@frank-app.net">support@frank-app.net</a>
-        <span class="footer-copy">&copy; 2026 Frank. All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ── Scripts ─────────────────────────────────── -->
-  <script>
-    // Scroll-triggered entrance animations
-    const animateEls = document.querySelectorAll('[data-animate]');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-      );
-
-      animateEls.forEach((el) => observer.observe(el));
-    } else {
-      // Fallback: show everything immediately
-      animateEls.forEach((el) => el.classList.add('is-visible'));
-    }
-
-    // Nav scroll state
-    const header = document.querySelector('.site-header');
-    const heroSection = document.getElementById('hero');
-
-    if (header && heroSection && 'IntersectionObserver' in window) {
-      const navObserver = new IntersectionObserver(
-        ([entry]) => {
-          header.classList.toggle('scrolled', !entry.isIntersecting);
-        },
-        { threshold: 0.1 }
-      );
-
-      navObserver.observe(heroSection);
-    }
-  </script>
-
+  </main>
 </body>
 </html>

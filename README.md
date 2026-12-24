@@ -1,14 +1,21 @@
-# Frank - Landing Page and Privacy Policy
+# Frank: website
 
 Public website for the Frank app.
 
 ## Structure
 
-- `index.html` -- Landing page (https://phatts3262.github.io/frank-privacy/)
-- `privacy.html` -- Privacy policy (https://phatts3262.github.io/frank-privacy/privacy.html)
-- `terms.html` -- Terms of service (https://phatts3262.github.io/frank-privacy/terms.html)
-- `legal.css` -- Shared dark brand stylesheet for privacy.html and terms.html
-- `assets/` -- Images and icons
+- `index.html`: home page (https://frank-app.net/)
+- `privacy.html`, `terms.html`: the legal pages the app opens
+- `fix/`: a fix someone shared from the app (`/fix/?id=...`)
+- `r/`, `404.html`: invite links (`/r/CODE`) go straight to the App Store; any other lost link gets a page
+- `tokens.css`: colours, sky, font and buttons for every page. The design is the app's own, Daylight: see "Design: Daylight" in the app's `CLAUDE.md`
+- `site.css`, `site.js`: the home page. `legal.css`, `fix/card.css`: the other pages
+- `theme.js`: light or dark, and the sky for the visitor's own hour. Runs before the page is drawn
+- `assets/daylight/`: pictures made for the web from the app's own. `assets/fonts/`: Mona Sans and its licence
+
+No build step, no trackers, nothing loaded from other sites.
+
+The old pictures in `assets/` are no longer used by any page. Keep `app-store-icon.png`, `frank-avatar.png` and `frank-helping.png`: links shared before 1.4.0 point to them.
 
 ## Updating
 
