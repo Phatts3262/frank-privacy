@@ -12,6 +12,7 @@ h2 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem); }
 .links > a:not(.button) { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 14px; color: var(--ink); }
 .links .button { margin-left: 4px; }
 @media (max-width: 760px) { .links > a:not(.button) { display: none; } }
+@media (max-width: 380px) { .site-header .top { padding-left: 10px; gap: 6px; } .links .button { padding-inline: 16px; } }
 
 /* ── Frank on the page ── */
 .hero { position: relative; display: grid; align-items: center; min-height: min(100svh, 900px); padding: 120px 0 190px; overflow: clip; }

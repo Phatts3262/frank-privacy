@@ -216,6 +216,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   color: var(--on-fill);
   font-weight: 700;
   letter-spacing: -.01em;
+  white-space: nowrap;
 }
 .button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; transition: opacity .15s; }
 .button:hover { color: var(--on-fill); }
