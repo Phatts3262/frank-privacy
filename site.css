@@ -17,7 +17,7 @@ h2 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.5rem); }
 .hero { position: relative; display: grid; align-items: center; min-height: min(100svh, 900px); padding: 120px 0 190px; overflow: clip; }
 .hero-words { position: relative; z-index: 2; max-width: 680px; }
 h1 { font-size: clamp(3.1rem, 1.5rem + 4.8vw, 5.9rem); line-height: .96; letter-spacing: -.05em; }
-.hero-words p { margin-top: 24px; max-width: 30em; color: var(--ink); font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.45; }
+.hero-words p { margin-top: 24px; max-width: min(30em, 41vw); color: var(--ink); font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.45; }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; }
 .badge { display: block; border-radius: 13px; }
 .badge img { width: 186px; height: 62px; }
@@ -244,6 +244,7 @@ footer small { font-size: 1rem; color: var(--muted); }
 @media (max-width: 899px) {
   .hero { display: block; min-height: 0; padding: 108px 0 0; }
   .hero-words { max-width: 34rem; }
+  .hero-words p { max-width: none; }
   .hero-frank { position: relative; right: auto; bottom: -28px; width: min(100%, 520px); margin: 74px auto 0; }
   .hero-frank .says { left: 34%; bottom: 97%; --tail: 18%; }
   .call { display: block; }
